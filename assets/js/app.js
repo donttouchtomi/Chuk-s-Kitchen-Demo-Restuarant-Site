@@ -4,18 +4,46 @@
 const menuIcon = document.getElementById("menu");
 const navMenu = document.querySelector(".nav-menu");
 
-menuIcon.addEventListener("click", function () {
-  navMenu.classList.toggle("active");
-});
+if (menuIcon && navMenu) {
+  menuIcon.addEventListener("click", function () {
+    navMenu.classList.toggle("active");
+  });
+}
+
+const siteRoot = document.currentScript
+  ? new URL("../../", document.currentScript.src)
+  : new URL("./", document.baseURI);
+
+function getPageUrl(path) {
+  return new URL(path, siteRoot).href;
+}
+
+function getCart() {
+  const storedCart = localStorage.getItem("cart");
+  if (!storedCart) return [];
+
+  try {
+    const cart = JSON.parse(storedCart);
+    return Array.isArray(cart) ? cart : [];
+  } catch (error) {
+    console.warn("Invalid saved cart data was removed.", error);
+    localStorage.removeItem("cart");
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
 
 // ============================
 // ADD TO CART
 // ============================
 
 function addToCart(name, price, image) {
-  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cart = getCart();
 
-  let existing = cart.find((item) => item.name === name);
+  const existing = cart.find((item) => item.name === name);
 
   if (existing) {
     existing.quantity += 1;
@@ -23,12 +51,12 @@ function addToCart(name, price, image) {
     cart.push({
       name: name,
       price: price,
-      image: image,
+      image: new URL(image, document.baseURI).href,
       quantity: 1,
     });
   }
 
-  localStorage.setItem("cart", JSON.stringify(cart));
+  saveCart(cart);
 
   alert("Item added to cart");
 }
@@ -58,7 +86,7 @@ function loadCart() {
   const container = document.getElementById("cart-container");
   if (!container) return;
 
-  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cart = getCart();
 
   container.innerHTML = "";
 
@@ -77,14 +105,14 @@ function loadCart() {
                 </div>
 
                 <div class="cart-number">
-                    <button onclick="increaseQty(${index})"><i class="fa-solid fa-plus"></i></button>
+                   <button type="button" aria-label="Decrease ${item.name} quantity" onclick="decreaseQty(${index})"><i class="fa-solid fa-minus"></i></button>
                     <p>${item.quantity}</p>
-                    <button onclick="decreaseQty(${index})"><i class="fa-solid fa-minus"></i></button>
+                    <button type="button" aria-label="Increase ${item.name} quantity" onclick="increaseQty(${index})"><i class="fa-solid fa-plus"></i></button>
                 </div>
 
                 <div class="cart-price">
                     <p>N${item.price * item.quantity}</p>
-                    <button onclick="removeItem(${index})"><i class="fa-solid fa-trash"></i></button>
+                    <button type="button" aria-label="Remove ${item.name}" onclick="removeItem(${index})"><i class="fa-solid fa-trash"></i></button>
                 </div>
 
             </div>
@@ -94,7 +122,7 @@ function loadCart() {
 
   if (cart.length > 0) {
     container.innerHTML += `
-    <button class="checkout-btn"><a href="/pages/order-summary.html">Checkout</a> <i></i></button>`;
+    <a class="checkout-btn" href="${getPageUrl("pages/order-summary.html")}">Checkout</a>`;
   }
 }
 
@@ -103,11 +131,13 @@ function loadCart() {
 // ============================
 
 function increaseQty(index) {
-  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cart = getCart();
+
+  if (!cart[index]) return;
 
   cart[index].quantity += 1;
 
-  localStorage.setItem("cart", JSON.stringify(cart));
+  saveCart(cart);
   loadCart();
 }
 
@@ -116,13 +146,15 @@ function increaseQty(index) {
 // ============================
 
 function decreaseQty(index) {
-  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cart = getCart();
+
+  if (!cart[index]) return;
 
   if (cart[index].quantity > 1) {
     cart[index].quantity -= 1;
   }
 
-  localStorage.setItem("cart", JSON.stringify(cart));
+  saveCart(cart);
   loadCart();
 }
 
@@ -131,28 +163,62 @@ function decreaseQty(index) {
 // ============================
 
 function removeItem(index) {
-  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cart = getCart();
+
+  if (!cart[index]) return;
 
   cart.splice(index, 1);
 
-  localStorage.setItem("cart", JSON.stringify(cart));
+  saveCart(cart);
   loadCart();
 }
 
 function goToDelivery() {
-  window.location.href = "/pages/delivery-details.html";
+  window.location.href = getPageUrl("pages/delivery-details.html");
 }
 
 function goToPayment() {
-  window.location.href = "/pages/payment.html";
+  window.location.href = getPageUrl("pages/payment.html");
 }
 
 // This is for the final "Checkout Fully" click
 function finalizeOrder() {
-  window.location.href = "/pages/confirmed.html";
+  window.location.href = getPageUrl("pages/confirmed.html");
 }
 
 // --- FROM OTHER PAGES (The "Back" Logic) ---
 function returnToOrder() {
-  window.location.href = "/pages/order-summary.html";
+  window.location.href = getPageUrl("pages/order-summary.html");
+}
+
+function login() {
+  const email = document.getElementById("email");
+  const password = document.getElementById("password");
+  const phone = document.getElementById("phone");
+  const confirmPassword = document.getElementById("confirmPassword");
+  const agreement = document.getElementById("remember");
+
+  if (!email || !password || !email.value.trim() || !password.value) {
+    alert("Please enter your email and password.");
+    return;
+  }
+
+  if (confirmPassword) {
+    if (!phone || !phone.value.trim()) {
+      alert("Please enter your phone number.");
+      return;
+    }
+
+    if (password.value !== confirmPassword.value) {
+      alert("Passwords do not match.");
+      return;
+    }
+
+    if (!agreement || !agreement.checked) {
+      alert("Please agree to the Terms and Privacy Policy.");
+      return;
+    }
+  }
+
+  window.location.href = getPageUrl("index.html");
 }

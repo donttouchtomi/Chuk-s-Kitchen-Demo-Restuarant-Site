@@ -109,6 +109,11 @@
 
 .cart .checkout-btn {
     color: var(--main-color);
+    display: inline-block;
+    padding: 16px 52px;
+    border-radius: 10px;
+    background-color: var(--primary-color);
+    text-decoration: none;
 }
 
 @media (max-width: 1000px) {

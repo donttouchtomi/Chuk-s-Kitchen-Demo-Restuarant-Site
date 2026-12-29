@@ -16,8 +16,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
     <!-- styles -->
-    <link rel="stylesheet" href="/assets/css/global.css">
-    <link rel="stylesheet" href="/assets/css/order-summary.css">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/order-summary.css">
     <title>Order Summary</title>
 </head>
 
@@ -29,8 +29,8 @@
             <li><a href="../index.html" class="firstchild">Home</a></li>
             <li><a href="../pages/explore.html">Explore</a></li>
             <li><a href="my-order.html">My Orders</a></li>
-            <li><a href="../pages/account.html">Account</a></li>
-            <li> <button class="login-btn"><a href="../pages/login.html">Login</a></button></li>
+            <li><a href="login.html">Account</a></li>
+            <li><a href="login.html" class="login-btn">Login</a></li>
         </ul>
 
         <div class="icons">
@@ -47,7 +47,7 @@
                 <label>Add a Promo Code</label>
                 <div class="input-group">
                     <input type="text" placeholder="Enter Code here">
-                    <button class="btn-login">Login</button>
+                    <button type="button" class="btn-login">Login</button>
                 </div>
             </div>
 
@@ -66,8 +66,8 @@
             </div>
 
             <div class="delivery-toggle">
-                <button class="toggle-btn active" onclick="goToDelivery()">Delivery</button>
-                <button class="toggle-btn inactive">Pick up</button>
+                <button type="button" class="toggle-btn active" onclick="goToDelivery()">Delivery</button>
+                <button type="button" class="toggle-btn inactive">Pick up</button>
             </div>
 
             <div class="instructions-section">
@@ -76,9 +76,9 @@
                     placeholder="E.g no onion, food is too spicy, food is too hot hhhhhhhhhhh food is tasty"></textarea>
             </div>
 
-            <button class="btn-checkout" onclick="goToPayment()">Proceed to Checkout</button>
+            <button type="button" class="btn-checkout" onclick="goToPayment()">Proceed to Checkout</button>
 
-            <button class="btn-checkout" onclick="finalizeOrder()">Place Order
+            <button type="button" class="btn-checkout" onclick="finalizeOrder()">Place Order
                 Fully</button>
         </div>
 
@@ -94,9 +94,9 @@
             <div class="footer-column footer-links">
                 <h2>Quick Links</h2>
                 <p><a href="../index.html">Home</a></p>
-                <p><a href="/pages/explore.html">Explore</a></p>
-                <p><a href="/pages/my-order.html">My Order</a></p>
-                <p><a href="/pages/account.html">Account</a></p>
+                <p><a href="explore.html">Explore</a></p>
+                <p><a href="my-order.html">My Order</a></p>
+                <p><a href="login.html">Account</a></p>
                 <p><a href="#">Contact</a></p>
             </div>
 
@@ -120,7 +120,7 @@
         </div>
     </footer>
 
-    <script src="/assets/js/app.js"></script>
+    <script src="../assets/js/app.js"></script>
 </body>
 
 </html>

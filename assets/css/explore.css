@@ -2,7 +2,7 @@
     position: relative;
     min-height: 92vh;
     margin-top: 50px;
-    background: url(/assets/img/explorehero.png) center/cover no-repeat;
+    background: url(../img/explorehero.png) center/cover no-repeat;
     display: flex;
     align-items: center;
     padding: 0 80px;
